@@ -1,0 +1,7 @@
+
+streamlit
+yt-dlp[default]>=2026.11.23
+google-generativeai
+python-dotenv
+Pillow
+opencv-python-headless
