@@ -1,0 +1,6 @@
+
+opencv-python-headless
+python-dotenv
+google-api-python-client
+Pillow
+openai-whisper
