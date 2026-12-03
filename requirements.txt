@@ -1,6 +1,0 @@
-streamlit
-yt-dlp[default]
-google-genai
-python-dotenv
-Pillow
-opencv-python-headless
