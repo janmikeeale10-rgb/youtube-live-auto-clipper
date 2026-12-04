@@ -902,5 +902,60 @@ if "source" in st.session_state:
                         })
 
                         progress.progress(
+                                                    )
+
+                    # ZIP FILE
+                    zip_path = BASE / "Nexvyro_Clips.zip"
+
+                    with zipfile.ZipFile(
+                        zip_path,
+                        "w",
+                        zipfile.ZIP_DEFLATED
+                    ) as archive:
+
+                        for item in created:
+                            archive.write(
+                                item["path"],
+                                arcname=item["path"].name
+                            )
+
+                    st.success(
+                        f"Successfully created {len(created)} clips!"
+                    )
+
+                    # SHOW AND DOWNLOAD CLIPS
+                    for item in created:
+
+                        st.subheader(item["title"])
+
+                        if item["reason"]:
+                            st.caption(item["reason"])
+
+                        st.video(str(item["path"]))
+
+                        with open(item["path"], "rb") as file:
+                            video_data = file.read()
+
+                        st.download_button(
+                            label="⬇️ Download This Clip",
+                            data=video_data,
+                            file_name=item["path"].name,
+                            mime="video/mp4",
+                            key=f"download_{item['path'].name}"
+                        )
+
+                    with open(zip_path, "rb") as file:
+                        zip_data = file.read()
+
+                    st.download_button(
+                        label="📦 Download All Clips (ZIP)",
+                        data=zip_data,
+                        file_name="Nexvyro_Clips.zip",
+                        mime="application/zip",
+                        key="download_all_clips"
+                    )
+
+                except Exception as error:
+                    st.error(f"Processing failed: {error}")
                             (i + 1) / len(valid_clips)
   )
